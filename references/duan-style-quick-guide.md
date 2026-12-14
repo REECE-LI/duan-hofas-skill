@@ -298,6 +298,10 @@ Never change a source parameter merely to reproduce a desired curve without firs
 
 直接使用已定义的物理量。仅出现一次且可读的中间表达式直接展开。已有 $A$ 时直接写 $A^{\mathrm{T}}$，不另设 $N=A^{\mathrm{T}}$。同一物理量全文同符号，转置统一用 $^{\mathrm{T}}$。
 
+**刚体运动与估计量。** 对 $a,b\in\mathbb R^3$，用下标 $\times$ 表示叉乘对应的反对称矩阵 $[a]_{\times}\in\mathfrak{so}(3)$，满足 $[a]_{\times}b=a\times b$。当 $R$ 将机体系分量变换到惯性系、$\omega$ 在机体系中表示时，写作 $\dot R=R[\omega]_{\times}$。采样下标放在方括号内，如 $[\omega_k]_{\times}$。
+
+帽符号专用于估计值，如 $\hat{\delta}_{h,k}$ 表示 $\delta_{h,k}$ 的估计。审稿时按物理含义区分两种用法。若 $\hat{\omega}$ 表示估计角速度，保留其帽符号，对应的叉乘矩阵写作 $[\hat{\omega}]_{\times}$。
+
 例如，状态反馈可直接写为
 
 $$
