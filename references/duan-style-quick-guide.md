@@ -242,6 +242,72 @@ Never change a source parameter merely to reproduce a desired curve without firs
 | long multi-sentence figure captions + `"To illustrate ..., Fig. X presents..."` | 2–6 word noun-phrase caption + `"… are shown in Fig. X. It can be observed that …"` |
 | skipping a nontrivial squeeze/continuity step behind `"Clearly"` | keep Duan's connector rhythm while writing out the explicit mathematical inequality |
 
+### 9.1 工程控制论文写作规范
+
+以下是本 fork 的写作要求。比例、数量和行文偏好均由作者指定。引用 Duan 时只归属可核实的原文内容。
+
+#### 术语选择与来源
+
+依次检查以下三级。只在讨论切换系统时使用切换信号、驻留时间等专项规范。
+
+1. **Duan 原文 [E]**。概念和适用条件一致时，沿用原文的术语与记号，如全驱系统方法、高阶全驱系统模型、亚全驱系统、奇异集、可行集、指数吸引域、参数化设计、初始值 $X_0$、导数向量 $x^{(0\sim n-1)}$ 和增益矩阵 $A_{0\sim n-1}$。按所引文献选择 ROEA 或 RoEA，全文保持一致。
+2. **已有工程文献 [E]**。Duan 未涉及的概念，查相应领域的经典文献、同类系统论文及目标期刊。核对物理含义和定义。审查时注明具体来源，区分 Duan 原文与其他文献。下表列出候选词，不能代替出处核查。
+3. **本文新增概念 [D]**。只有前两级均无合适术语且确有必要时，才基于已有概念命名，给出定义，并说明数学用途、物理意义或控制设计价值。组合已有方法不自动构成新概念。禁止自造中文专业术语。译名未核实时保留英文或用平实短语描述，不确定之处标 [U]。
+
+| 适用领域 | 常用术语举例 |
+|---|---|
+| 刚体动力学 | 刚体、质心、惯性张量、角动量、角速度、陀螺力矩 |
+| 机器人学 | 惯性坐标系、机体坐标系、旋转矩阵、姿态误差、雅可比矩阵 |
+| 欠驱系统 | 欠驱系统、内部动力学、零动态、非最小相位系统 |
+| 非线性控制 | 反馈线性化、虚拟输入、相对阶、局部指数稳定性 |
+| 鲁棒控制 | 模型不确定性、参数摄动、外部扰动、扰动抑制 |
+| 观测器 | 状态观测器、扩张状态观测器、扰动估计、估计误差 |
+| 机电系统 | 电机转矩、反作用力矩、库仑摩擦、黏性摩擦、执行器饱和 |
+| 数字控制 | 采样周期、零阶保持、计算延迟、积分饱和、抗积分饱和 |
+| 实验验证 | 调节时间、超调量、稳态误差、均方根误差、峰值转矩 |
+| 学习控制 | 策略网络、残差学习、域随机化、模型误差、仿真到实物迁移 |
+
+**全文计数。** 对标题、摘要、正文、图表及附录中的专业概念去重，记录概念、别名、出处或定义和分类。中英文同义词、缩写和重复出现的术语合并为一项。普通词、公式中的单个符号、文献题名以及仅为证明添加的假设不单独计数。已有概念的新译名或新符号不构成新概念。
+
+- 若共有 $N>0$ 个不同专业概念，已核实的两级已有概念共 $E$ 个，新增概念 $D$ 个，要求 $E/N\ge 95\%$、$D/N\le 5\%$ 且 $D\le 3$。允许零新增，不为满足比例而填充术语。例如 19 个概念中新增 1 个超限，20 个中新增 1 个且其余均已核实则达标。
+- 概念来源未核实的项目单列 [U]，不得计入 [E]。仅译名存疑时单独标注译名，不重复计算概念。抽查、全文缺失、来源未决或分母为零时，说明覆盖范围与未决项，不宣称全文达标。审查标记默认留在审查记录中，不写入投稿正文。
+
+#### 用物理量、操作和条件表达含义
+
+禁止把可以直接陈述的现象、条件、集合或误差界压缩成自造复合名词。保留有明确定义的领域通用复合术语。下表按实际含义选用，替换前核对公式和证据。
+
+| 避免的自造表达 | 推荐写法 |
+|---|---|
+| 轮速消散闭环机制 | 通过轮速反馈使动量轮逐渐停止转动 |
+| 姿态—动量协同收敛通道 | 同时调节机体姿态和动量轮转速 |
+| 不确定性残差吸收机制 | 补偿模型不确定性引起的误差 |
+| 动量泄放能力 | 说明动量轮的角动量如何降低 |
+| 控制权限退化区域 | 若讨论秩亏，给出输入矩阵不满秩的区域 |
+| 双轴解耦力矩生成链 | 由控制律计算两个电机的转矩 |
+| 停轮可行性保障机制 | 给出轮速收敛至零的条件 |
+| 闭环性能增强模块 | 写出新增控制项及其作用 |
+| 互斥硬切换 | 写明何时切换及每个时刻哪个控制器工作 |
+| 摄动管道 | 给出状态偏差的范围 |
+| 显式收缩管道界 | 写出随时间减小的误差上界 |
+| 无峰值初始化红利 | 给出初始条件并比较响应峰值 |
+| 状态重置控制器 | 说明重置哪个状态、触发条件及重置方程 |
+| 初值认证盲区、不可认证的初值 | 说明现有证明尚未覆盖哪些初始状态 |
+| 输出初值内估计包含链 | 用公式列出各初始输出集合之间的包含关系 |
+
+#### 符号与工程叙述
+
+直接使用已定义的物理量。仅出现一次且可读的中间表达式直接展开。已有 $A$ 时直接写 $A^{\mathrm{T}}$，不另设 $N=A^{\mathrm{T}}$。同一物理量全文同符号，转置统一用 $^{\mathrm{T}}$。
+
+例如，状态反馈可直接写为
+
+$$
+v=-A_0y-A_1\dot y-A_2\ddot y.
+$$
+
+避免仅为改名引入 $\chi_0=y$、$\chi_1=\dot y$ 和 $\chi_2=\ddot y$。删除别名前核实等式在所讨论的模型下成立。若标称模型计算的反馈值与实际导数存在偏差，明确区分二者及其求值方式。独立估计量、滤波器状态和积分状态应保留并定义。
+
+按物理对象、动力学、控制目标、全驱模型、控制器、稳定性及验证组织内容。同层标题按相同逻辑命名，例如将状态反馈控制器与复合制动控制器并列，在正文解释残余轮速。新方法先说明动机，首次出现时给出全称和缩写。逐项说明测量量、计算过程、控制项的作用及实际执行器输入。只有研究问题需要时才展开相关理论。区分理论收敛、仿真中进入容差带和实物测量结果。
+
 ## 10. IEEE Transactions opening, Notations, and tables
 
 ### 10.1 Introduction scale
@@ -308,6 +374,9 @@ Item & Condition & Meaning \\
 Use `table*` only when the content genuinely requires both columns; do not replace the three-line structure with dense cell borders.
 
 ## 11. Final drafting check
+
+- Engineering papers follow section 9.1. Check concept counts and sources, flag unresolved terms, and replace invented labels and redundant aliases.
+- Check parallel headings, method names, the measurement-to-actuator derivation and the evidence for each claim.
 
 - Introduction is proportionate to the manuscript; for an eight-page Transactions draft, about one and a half pages is the default target;
 - article-wide conventions are in the end-of-Introduction `Notations:` paragraph;
